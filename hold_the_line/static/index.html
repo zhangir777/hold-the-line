@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hold the Line</title>
+    <meta name="description" content="A phone game. Otto is in the dark, and your voice is all he has to go on." />
+    <meta name="theme-color" content="#16302a" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f5d50'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23ffb52e'/%3E%3C/svg%3E" />
+    <link rel="preload" href="/static/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body data-stage="idle">
+    <header>
+      <h1>Hold the Line</h1>
+      <p id="scares" hidden></p>
+      <button id="hangup" class="quiet" hidden>Hang up</button>
+    </header>
+
+    <main>
+      <section class="board" aria-label="Switchboard">
+        <ol>
+          <li data-room="fuses"><b>Fuse box</b><span class="lamp"></span><span class="jack"></span></li>
+          <li data-room="lock"><b>Tone lock</b><span class="lamp"></span><span class="jack"></span></li>
+          <li data-room="wheel"><b>Pressure wheel</b><span class="lamp"></span><span class="jack"></span></li>
+        </ol>
+        <svg aria-hidden="true">
+          <path id="cord" />
+          <g id="plug"><rect x="-4" y="-22" width="8" height="20" rx="4" /><rect x="-9" y="-6" width="18" height="34" rx="5" /></g>
+        </svg>
+      </section>
+
+      <section class="talk">
+        <p id="caption">
+          The storm took the power at the Night Exchange. Otto is inside and can't see a thing. You are the only one on his line.
+        </p>
+        <p id="you"></p>
+        <div class="actions">
+          <button id="take">Take the call</button>
+          <button id="speak" hidden>Hold to speak</button>
+          <form id="typed" hidden>
+            <input id="words" aria-label="Type to Otto" placeholder="Or type to Otto" autocomplete="off" maxlength="300" />
+            <button class="quiet">Say it</button>
+          </form>
+        </div>
+        <p id="note">
+          Turn your sound on and allow the microphone. It takes about four minutes. Otto is an AI, and your browser turns your speech into text.
+        </p>
+        <p id="said" class="unseen" aria-live="polite"></p>
+      </section>
+
+      <section class="keypad" aria-label="Phone keypad">
+        <output id="pressed" aria-label="Digits pressed"></output>
+        <div id="keys"></div>
+      </section>
+    </main>
+    <script type="module" src="/static/phone.js"></script>
+  </body>
+</html>
